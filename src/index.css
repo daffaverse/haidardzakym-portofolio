@@ -3,21 +3,55 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --bg-canvas: #f4f1ea;
+    --bg-surface: #faf8f4;
+    --bg-tinted: #eae5d9;
+    --border-subtle: #c5beb0;
+    --brand-forest: #1b4332;
+    --brand-pine: #2d6a4f;
+    --accent-copper: #c86d3b;
+    --accent-copper-deep: #b25624;
+    --text-ink: #111513;
+    --text-muted: #4a534e;
+  }
+
   html {
     scroll-behavior: smooth;
+    background-color: #f4f1ea;
+    color: #111513;
+    font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif;
   }
 
   body {
-    @apply bg-gray-50 text-gray-900 antialiased;
-    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    margin: 0;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
+    background-color: #f4f1ea;
+    color: #111513;
+    overflow-x: hidden;
   }
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Subtle architectural blueprint grid on 100% light Warm Alabaster canvas */
+.architectural-canvas {
+  background-color: #f4f1ea;
+  background-image:
+    linear-gradient(to right, rgba(27, 67, 50, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(27, 67, 50, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Hide native cursor on desktop devices when custom cursor is active */
+@media (pointer: fine) {
+  body.custom-cursor-ready,
+  body.custom-cursor-ready a,
+  body.custom-cursor-ready button,
+  body.custom-cursor-ready [role='button'] {
+    cursor: none;
   }
+}
+
+/* Poster Display Headline sizing */
+.poster-giant-text {
+  font-family: 'Anton', 'Oswald', Impact, sans-serif;
+  line-height: 0.88;
+  letter-spacing: 0.02em;
 }

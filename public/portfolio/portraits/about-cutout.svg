@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="880" viewBox="0 0 700 880" fill="none">
+  <circle cx="350" cy="492.80000000000007" r="252" fill="#1B4332" fill-opacity="0.14" stroke="#C86D3B" stroke-width="3"/>
+  <circle cx="350" cy="316.8" r="91" fill="#EDE8DC" stroke="#1B4332" stroke-width="2.5"/>
+  <path d="M154 844.8 C154 545.6, 546 545.6, 546 844.8 Z" fill="#EDE8DC" stroke="#1B4332" stroke-width="2.5"/>
+  <rect x="98.00000000000001" y="686.4" width="504" height="68" rx="6" fill="#FAF8F4" stroke="#C86D3B" stroke-width="2"/>
+  <text x="350" y="714.4" text-anchor="middle" fill="#B25624" font-family="monospace" font-size="13" font-weight="700">NO-BG CUTOUT // PROFILE</text>
+  <text x="350" y="736.4" text-anchor="middle" fill="#111513" font-family="sans-serif" font-size="14" font-weight="700">about-cutout.png</text>
+</svg>

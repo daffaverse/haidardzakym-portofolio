@@ -1,14 +1,26 @@
-import ComingSoon from './components/ComingSoon';
-import Footer from './components/Footer';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { LanguageProvider } from './context/LanguageContext';
+import CustomCursor from './components/CustomCursor';
+import PortfolioHomePage from './pages/PortfolioHomePage';
+import ProjectDetailPage from './pages/ProjectDetailPage';
 
 function App() {
   return (
-    <div className="flex min-h-screen flex-col bg-gradient-to-br from-blue-50 via-white to-indigo-50">
-      <main className="flex flex-1 items-center justify-center px-4 py-12">
-        <ComingSoon />
-      </main>
-      <Footer />
-    </div>
+    <LanguageProvider>
+      <BrowserRouter>
+        <CustomCursor />
+        <Routes>
+          <Route path="/" element={<PortfolioHomePage />} />
+          <Route path="/profile" element={<PortfolioHomePage />} />
+          <Route path="/experience" element={<PortfolioHomePage />} />
+          <Route path="/projects" element={<PortfolioHomePage />} />
+          <Route path="/projects/:slug" element={<ProjectDetailPage />} />
+          <Route path="/achievements" element={<PortfolioHomePage />} />
+          <Route path="/certifications" element={<PortfolioHomePage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </LanguageProvider>
   );
 }
 

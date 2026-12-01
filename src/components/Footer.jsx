@@ -1,43 +1,27 @@
 import SocialLinks from './SocialLinks';
+import { usePortfolioLang } from '../context/LanguageContext';
+
+const PORTFOLIO_YEAR = 2026;
 
 function Footer() {
-  const currentYear = new Date().getFullYear();
+  const { lang, data } = usePortfolioLang();
 
   return (
     <footer
       id="footer"
-      className="w-full border-t border-gray-200 bg-white/60 backdrop-blur-sm"
+      className="w-full border-t border-[#C5BEB0] bg-[#FAF8F4]/75 backdrop-blur-sm"
     >
-      <div className="mx-auto max-w-6xl px-6 py-8">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-          {/* Copyright */}
-          <p className="text-sm text-gray-600">
-            © {currentYear} Portofolio. Dibuat dengan{' '}
-            <span className="text-red-500" aria-label="love">
-              ♥
-            </span>{' '}
-            menggunakan{' '}
-            <a
-              href="https://react.dev"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-blue-600 hover:text-blue-700 hover:underline"
-            >
-              React
-            </a>{' '}
-            &{' '}
-            <a
-              href="https://tailwindcss.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-blue-600 hover:text-blue-700 hover:underline"
-            >
-              Tailwind CSS
-            </a>
-            .
+          <p className="text-center text-sm text-[#4A534E] sm:text-left">
+            © {PORTFOLIO_YEAR}{' '}
+            <strong className="font-bold text-[#111513]">{data.cover.fullName}</strong>.{' '}
+            {lang === 'en' ? 'Engineered with' : 'Dibangun dengan'}{' '}
+            <span className="font-semibold text-[#1B4332]">React</span>,{' '}
+            <span className="font-semibold text-[#1B4332]">Tailwind CSS</span> &{' '}
+            <span className="font-semibold text-[#B25624]">GSAP</span>.
           </p>
 
-          {/* Social Links */}
           <SocialLinks />
         </div>
       </div>

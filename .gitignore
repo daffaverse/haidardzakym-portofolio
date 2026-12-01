@@ -10,9 +10,10 @@ lerna-debug.log*
 # Dependencies
 node_modules
 
-# Build output
+# Build output & generated local decks
 dist
 dist-ssr
+output/
 
 # Local env files
 .env
@@ -22,8 +23,9 @@ dist-ssr
 # Vercel
 .vercel
 
-# Claude Code metadata (folder ini adalah internal Claude Code, bukan bagian project)
-.claude/
+# Claude Code local secrets & scratch notes (keep rules/skills shareable)
+.claude/settings.local.json
+.claude/*.txt
 
 # Editor directories and files
 .vscode/*
