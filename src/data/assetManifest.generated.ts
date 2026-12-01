@@ -60,6 +60,12 @@ export const ASSET_MANIFEST: Record<string, { src: string; file: string; w?: num
     "w": 1024,
     "h": 1325
   },
+  "/portfolio/education/unsthesissquare": {
+    "src": "/portfolio/education/uns-thesis-square.svg?v=1796169189158",
+    "file": "portfolio/education/uns-thesis-square.svg",
+    "w": 700,
+    "h": 700
+  },
   "/portfolio/experience/dexzateamportrait": {
     "src": "/portfolio/_converted/experience__dexza-team-portrait.webp?v=1796165604819",
     "file": "portfolio/_converted/experience__dexza-team-portrait.webp",

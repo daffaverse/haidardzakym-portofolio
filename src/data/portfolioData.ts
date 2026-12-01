@@ -263,6 +263,7 @@ export const PORTFOLIO_MEDIA = {
     { src: '/portfolio/education/uns-campus-landscape.svg', alt: 'Universitas Sebelas Maret Campus Documentation', aspectHint: 'landscape' as AspectHint },
     { src: '/portfolio/education/uns-publication-portrait.svg', alt: 'Anomaly Detection Scientific Publication', aspectHint: 'portrait' as AspectHint },
     { src: '/portfolio/education/uns-lab-square.svg', alt: 'Informatics Academic Activity', aspectHint: 'square' as AspectHint },
+    { src: '/portfolio/education/uns-thesis-square.svg', alt: 'Undergraduate Thesis Documentation', aspectHint: 'square' as AspectHint },
   ],
   experienceDocs: {
     dexza: [

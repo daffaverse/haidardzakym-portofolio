@@ -161,7 +161,10 @@ export default function ProfileSection() {
               href={education.publicationUrl}
               cursorLabel="READ PAPER"
             />
-            <AdaptivePhotoFrame media={education.documentation[2]} badge="INFORMATICS" />
+            <div className="flex flex-col gap-3.5">
+              <AdaptivePhotoFrame media={education.documentation[2]} badge="INFORMATICS" />
+              <AdaptivePhotoFrame media={education.documentation[3]} badge="THESIS" />
+            </div>
           </div>
 
           {/* Right University Details */}
