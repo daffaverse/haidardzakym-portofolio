@@ -85,19 +85,8 @@ async function renderAssetToBase64(publicRelPath, targetWInches, targetHInches, 
   const cacheKey = `${publicRelPath}|${targetWInches.toFixed(2)}x${targetHInches.toFixed(2)}|${mode}`;
   if (imageCache.has(cacheKey)) return imageCache.get(cacheKey);
 
-  const cleanRel = publicRelPath.replace(/^\//, '');
-  let absPath = path.join(PUBLIC_DIR, cleanRel);
-
-  const parsed = path.parse(absPath);
-  for (const ext of ['.png', '.webp', '.jpg', '.jpeg', '.svg']) {
-    const candidate = path.join(parsed.dir, `${parsed.name}${ext}`);
-    if (fs.existsSync(candidate) && (ext !== '.svg' || !fs.existsSync(absPath) || parsed.ext === '.svg')) {
-      if (ext !== '.svg') {
-        absPath = candidate;
-        break;
-      }
-    }
-  }
+  const cleanRel = decodeURI(publicRelPath.split('?')[0]).replace(/^\//, '');
+  const absPath = path.join(PUBLIC_DIR, cleanRel);
 
   if (!fs.existsSync(absPath)) {
     throw new Error(`Missing portfolio asset: ${absPath}`);
@@ -672,7 +661,7 @@ async function generatePortfolioDeck() {
     const edu = DATA.profile.education;
 
     await addFramedPhoto(pptx, s, edu.documentation[0], { x: 0.68, y: 0.92, w: 4.85, h: 2.75 });
-    await addFramedPhoto(pptx, s, edu.documentation[1], { x: 0.68, y: 3.82, w: 2.28, h: 3.12 });
+    await addFramedPhoto(pptx, s, edu.documentation[1], { x: 0.68, y: 3.82, w: 2.28, h: 3.12, hyperlink: { url: edu.publicationUrl, tooltip: edu.publicationTitle } });
     await addFramedPhoto(pptx, s, edu.documentation[2], { x: 3.1, y: 3.82, w: 2.43, h: 3.12 });
 
     s.addText(DATA.uiLabels.eduHeading, {
@@ -762,6 +751,7 @@ async function generatePortfolioDeck() {
     });
 
     s.addText(edu.publicationTitle, {
+      hyperlink: { url: edu.publicationUrl, tooltip: edu.publicationTitle },
       x: 6.1,
       y: 3.82,
       w: 6.35,

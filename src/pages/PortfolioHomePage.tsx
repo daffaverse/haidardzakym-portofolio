@@ -7,6 +7,7 @@ import ExperienceSection from '../components/sections/ExperienceSection';
 import ProjectsSection from '../components/sections/ProjectsSection';
 import CredentialsClosingSection from '../components/sections/CredentialsClosingSection';
 import Footer from '../components/Footer';
+import { scrollToSection } from '../lib/scroll';
 import type { NavSection } from '../data/portfolioData';
 
 const ROUTE_TO_SECTION_ID: Record<string, NavSection['id']> = {
@@ -34,42 +35,35 @@ export default function PortfolioHomePage() {
     ROUTE_TO_SECTION_ID[location.pathname] ?? 'home'
   );
 
-  // Sync direct route entries (/profile, /experience, /projects, etc.) to smooth section scroll
+  // Direct route entries (/profile, /projects, ...) glide to the matching section
   useEffect(() => {
     const targetId = ROUTE_TO_SECTION_ID[location.pathname];
     if (!targetId) return;
 
     const timer = setTimeout(() => {
       setActiveSection(targetId);
-      if (targetId === 'home') {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      const el = document.getElementById(targetId);
-      if (el) {
-        const y = el.getBoundingClientRect().top + window.scrollY - 72;
-        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-      }
-    }, 30);
+      scrollToSection(targetId, targetId === 'home' && location.key === 'default' ? 'auto' : 'smooth');
+    }, 60);
 
     return () => clearTimeout(timer);
-  }, [location.pathname]);
+  }, [location.pathname, location.key]);
 
-  // Scroll-spy to highlight active Navbar pill automatically while scrolling
+  // Scroll-spy keeps the navbar pill in sync while scrolling
   useEffect(() => {
     const handleScrollSpy = () => {
-      const offset = window.scrollY + 220;
+      const header = document.querySelector('header');
+      const headerH = header ? header.getBoundingClientRect().height : 72;
+      const probe = window.scrollY + headerH + 160;
       let current: NavSection['id'] = 'home';
 
       for (const id of SECTION_ORDER) {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= offset) {
-          current = id;
-        }
+        if (el && el.offsetTop <= probe) current = id;
       }
       setActiveSection(current);
     };
 
+    handleScrollSpy();
     window.addEventListener('scroll', handleScrollSpy, { passive: true });
     return () => window.removeEventListener('scroll', handleScrollSpy);
   }, []);
@@ -80,15 +74,7 @@ export default function PortfolioHomePage() {
       navigate(nav.route);
       return;
     }
-    if (nav.id === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const el = document.getElementById(nav.id);
-    if (el) {
-      const y = el.getBoundingClientRect().top + window.scrollY - 72;
-      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
-    }
+    scrollToSection(nav.id);
   };
 
   return (

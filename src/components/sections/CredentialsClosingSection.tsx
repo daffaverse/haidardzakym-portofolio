@@ -6,6 +6,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { usePortfolioLang } from '../../context/LanguageContext';
 import { TECH_LOGOS } from '../../data/portfolioData';
 import { AdaptivePhotoFrame, RichBoldText, TechStackChip } from '../ui/PortfolioPrimitives';
+import { shouldSkipMotion, useScrollReveal } from '../../hooks/useScrollReveal';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -14,32 +15,14 @@ export default function CredentialsClosingSection() {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const { achievementsAndTraining, certifications, closing, profile, uiLabels } = data;
 
+  useScrollReveal(wrapperRef, [{ container: '[data-cred-section]', items: '[data-c-anim]', stagger: 0.08, y: 36 }]);
+
   useGSAP(
     () => {
-      const skipMotion =
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        new URLSearchParams(window.location.search).get('print') === 'true';
-      if (skipMotion) return;
-
-      const sections = gsap.utils.toArray<HTMLElement>('[data-cred-section]');
-      sections.forEach((sec) => {
-        const items = sec.querySelectorAll('[data-c-anim]');
-        gsap.from(items, {
-          y: 36,
-          autoAlpha: 0,
-          duration: 0.68,
-          stagger: 0.08,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: sec,
-            start: 'top 84%',
-            toggleActions: 'play none none reverse',
-          },
-        });
-      });
+      if (shouldSkipMotion()) return;
 
       gsap.to('[data-closing-giant]', {
-        yPercent: -12,
+        y: -50,
         ease: 'none',
         scrollTrigger: {
           trigger: '[data-closing-stage]',
@@ -83,10 +66,10 @@ export default function CredentialsClosingSection() {
       <section
         id="achievements"
         data-cred-section
-        className="border-b border-[#C5BEB0] py-16 lg:py-24"
+        className="border-b border-[#C5BEB0] pb-16 pt-12 lg:pb-24 lg:pt-14"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <p data-c-anim className="font-mono text-xs font-bold tracking-widest text-[#B25624]">
+          <p data-c-anim data-anchor className="font-mono text-xs font-bold tracking-widest text-[#B25624]">
             {uiLabels.achievementsSectionTag}
           </p>
           <h2
@@ -110,7 +93,6 @@ export default function CredentialsClosingSection() {
                     <img
                       src={item.organizerLogo}
                       alt={item.organizer}
-                      loading="lazy"
                       className="h-14 w-14 shrink-0 rounded-md border border-[#C5BEB0] bg-[#FAF8F4] p-1 object-contain"
                     />
                     <div className="min-w-0 flex-1">
@@ -147,12 +129,12 @@ export default function CredentialsClosingSection() {
                   {item.documentation.length === 1 ? (
                     <AdaptivePhotoFrame media={item.documentation[0]} />
                   ) : (
-                    <div className="grid grid-cols-12 gap-3">
+                    <div className="grid h-44 grid-cols-12 gap-3 sm:h-56">
                       <div className="col-span-6">
-                        <AdaptivePhotoFrame media={item.documentation[0]} className="h-full" />
+                        <AdaptivePhotoFrame media={item.documentation[0]} fill />
                       </div>
                       <div className="col-span-6">
-                        <AdaptivePhotoFrame media={item.documentation[1]} className="h-full" />
+                        <AdaptivePhotoFrame media={item.documentation[1]} fill />
                       </div>
                     </div>
                   )}
@@ -169,10 +151,10 @@ export default function CredentialsClosingSection() {
       <section
         id="certifications"
         data-cred-section
-        className="border-b border-[#C5BEB0] py-16 lg:py-24"
+        className="border-b border-[#C5BEB0] pb-16 pt-12 lg:pb-24 lg:pt-14"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-8">
-          <p data-c-anim className="font-mono text-xs font-bold tracking-widest text-[#B25624]">
+          <p data-c-anim data-anchor className="font-mono text-xs font-bold tracking-widest text-[#B25624]">
             {uiLabels.certsSectionTag}
           </p>
           <h2
@@ -192,7 +174,7 @@ export default function CredentialsClosingSection() {
                 }`}
               >
                 <div className="sm:col-span-5">
-                  <AdaptivePhotoFrame media={cert.certificateImage} className="h-full" />
+                  <AdaptivePhotoFrame media={cert.certificateImage} fill />
                 </div>
 
                 <div className="flex flex-col justify-between sm:col-span-7">
@@ -201,7 +183,6 @@ export default function CredentialsClosingSection() {
                       <img
                         src={cert.issuerLogo}
                         alt={cert.issuer}
-                        loading="lazy"
                         className="h-7 w-7 rounded border border-[#C5BEB0] bg-[#FAF8F4] p-0.5 object-contain"
                       />
                       <span className="font-mono text-xs font-bold uppercase tracking-wider text-[#B25624]">
@@ -227,7 +208,7 @@ export default function CredentialsClosingSection() {
                             title={tObj.name}
                             className="inline-flex h-7 w-7 items-center justify-center rounded border border-[#C5BEB0] bg-[#F4F1EA]"
                           >
-                            <img src={tObj.logo} alt={tObj.name} loading="lazy" className="h-4 w-4 object-contain" />
+                            <img src={tObj.logo} alt={tObj.name} className="h-4 w-4 object-contain" />
                           </span>
                         );
                       })}
@@ -261,7 +242,6 @@ export default function CredentialsClosingSection() {
             {/* Giant Full-Bleed THANK YOU */}
             <h2
               data-closing-giant
-              data-c-anim
               className="poster-giant-text pointer-events-none select-none text-center text-[17vw] uppercase text-[#1B4332] sm:text-[14vw] xl:text-[178px]"
             >
               {closing.giantTitle}
@@ -293,7 +273,6 @@ export default function CredentialsClosingSection() {
                 <img
                   src={closing.cutoutPortrait.src}
                   alt={closing.cutoutPortrait.alt}
-                  loading="lazy"
                   className="max-h-[360px] w-auto object-contain drop-shadow-[0_16px_28px_rgba(27,67,50,0.14)]"
                 />
               </div>

@@ -50,7 +50,6 @@ export function TechStackChip({ techKey, compact = false }: { techKey: TechKey; 
       <img
         src={item.logo}
         alt={item.name}
-        loading="lazy"
         className={compact ? 'h-3.5 w-3.5 object-contain' : 'h-4 w-4 object-contain'}
       />
       <span>{item.name}</span>
@@ -59,35 +58,40 @@ export function TechStackChip({ techKey, compact = false }: { techKey: TechKey; 
 }
 
 /**
- * Variable-aspect documentation frame (landscape, portrait, square, contain) on 100% light surface.
+ * Variable-aspect documentation frame on a 100% light surface.
+ * Landscape/contain slots are locked to 16:9; portrait 3:4; square 1:1 — images are never stretched.
+ * Optional `href` turns the whole frame into an external link (opens in a new tab).
  */
 export function AdaptivePhotoFrame({
   media,
   className = '',
   badge,
+  href,
+  cursorLabel,
+  fill = false,
 }: {
   media: MediaSlot;
   className?: string;
   badge?: string;
+  href?: string;
+  cursorLabel?: string;
+  fill?: boolean;
 }) {
-  const aspectClass =
-    media.aspectHint === 'portrait'
+  const aspectClass = fill
+    ? 'h-full w-full'
+    : media.aspectHint === 'portrait'
       ? 'aspect-[3/4]'
       : media.aspectHint === 'square'
         ? 'aspect-square'
-        : 'aspect-[16/10]';
+        : 'aspect-video';
 
   const fitClass = media.aspectHint === 'contain' ? 'object-contain p-2' : 'object-cover object-center';
 
-  return (
-    <figure
-      data-cursor-hover="true"
-      className={`group relative overflow-hidden rounded-md border border-[#C5BEB0] bg-[#FAF8F4]/90 transition-all duration-300 hover:border-[#C86D3B] hover:shadow-md ${aspectClass} ${className}`}
-    >
+  const inner = (
+    <>
       <img
         src={media.src}
         alt={media.alt}
-        loading="lazy"
         className={`h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03] ${fitClass}`}
       />
       {badge && (
@@ -95,6 +99,28 @@ export function AdaptivePhotoFrame({
           {badge}
         </figcaption>
       )}
+    </>
+  );
+
+  const frameClass = `group relative block overflow-hidden rounded-md border border-[#C5BEB0] bg-[#FAF8F4]/90 transition-all duration-300 hover:border-[#C86D3B] hover:shadow-md ${aspectClass} ${className}`;
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        target={href.startsWith('http') ? '_blank' : undefined}
+        rel="noopener noreferrer"
+        data-cursor-label={cursorLabel ?? 'OPEN ->'}
+        className={frameClass}
+      >
+        <figure className="h-full w-full">{inner}</figure>
+      </a>
+    );
+  }
+
+  return (
+    <figure data-cursor-hover="true" className={frameClass}>
+      {inner}
     </figure>
   );
 }

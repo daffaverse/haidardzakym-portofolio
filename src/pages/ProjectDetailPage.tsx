@@ -1,15 +1,15 @@
 import { useEffect, useRef } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Layers } from 'lucide-react';
 import HeaderNavbar from '../components/HeaderNavbar';
 import Footer from '../components/Footer';
 import { usePortfolioLang } from '../context/LanguageContext';
+import { shouldSkipMotion, useScrollReveal } from '../hooks/useScrollReveal';
 import { AdaptivePhotoFrame, RichBoldText, TechStackChip } from '../components/ui/PortfolioPrimitives';
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -23,13 +23,11 @@ export default function ProjectDetailPage() {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [slug]);
 
+  useScrollReveal(pageRef, [{ container: '[data-detail-scroll]', y: 36 }], [slug]);
+
   useGSAP(
     () => {
-      if (!project) return;
-      const skipMotion =
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        new URLSearchParams(window.location.search).get('print') === 'true';
-      if (skipMotion) return;
+      if (!project || shouldSkipMotion()) return;
 
       gsap.from('[data-detail-hero]', {
         y: 28,
@@ -37,21 +35,7 @@ export default function ProjectDetailPage() {
         duration: 0.65,
         stagger: 0.07,
         ease: 'power3.out',
-      });
-
-      const scrollBlocks = gsap.utils.toArray<HTMLElement>('[data-detail-scroll]');
-      scrollBlocks.forEach((blk) => {
-        gsap.from(blk, {
-          y: 36,
-          autoAlpha: 0,
-          duration: 0.68,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: blk,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse',
-          },
-        });
+        clearProps: 'opacity,visibility,transform',
       });
     },
     { scope: pageRef, dependencies: [slug] }
@@ -225,12 +209,12 @@ export default function ProjectDetailPage() {
           <h2 className="font-mono text-xs font-bold uppercase tracking-widest text-[#B25624]">
             {lang === 'en' ? 'DOCUMENTATION & ARCHITECTURE EVIDENCE' : 'DOKUMENTASI & BUKTI ARSITEKTUR'}
           </h2>
-          <div className="mt-4 grid grid-cols-1 gap-6 md:grid-cols-12">
+          <div className="mt-4 grid grid-cols-1 gap-6 md:h-80 md:grid-cols-12">
             <div className="md:col-span-7">
-              <AdaptivePhotoFrame media={project.documentation[0]} className="h-full" badge="DOC 01" />
+              <AdaptivePhotoFrame media={project.documentation[0]} fill badge="DOC 01" />
             </div>
             <div className="md:col-span-5">
-              <AdaptivePhotoFrame media={project.documentation[1]} className="h-full" badge="DOC 02" />
+              <AdaptivePhotoFrame media={project.documentation[1]} fill badge="DOC 02" />
             </div>
           </div>
         </div>

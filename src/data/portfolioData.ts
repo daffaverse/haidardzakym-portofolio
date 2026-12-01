@@ -11,6 +11,8 @@
  *   updates both `en` and `id` automatically from a single place!
  */
 
+import { aspectHintFromSize, resolveAsset } from './assetResolver.ts';
+
 export type PortfolioLang = 'en' | 'id';
 
 export type AspectHint = 'landscape' | 'portrait' | 'square' | 'contain';
@@ -248,10 +250,10 @@ export const PORTFOLIO_MEDIA = {
     closing: { src: '/portfolio/portraits/closing-cutout.svg', alt: 'Haidar Dzaky Musyaffa — Closing Portrait', aspectHint: 'portrait' as AspectHint },
   },
   logos: {
-    uns: '/portfolio/logos/companies/uns.svg',
+    uns: '/portfolio/logos/companies/uns.png',
     dexza: '/portfolio/logos/companies/dexza-purnama.svg',
     kamarPelajar: '/portfolio/logos/companies/kamar-pelajar.svg',
-    idcamp: '/portfolio/logos/companies/idcamp.svg',
+    idcamp: '/portfolio/logos/companies/idcamp.png',
     bangkit: '/portfolio/logos/companies/bangkit.svg',
     dicoding: '/portfolio/logos/companies/dicoding.svg',
     gcp: '/portfolio/logos/tech/gcp.svg',
@@ -346,7 +348,7 @@ const FEATURED_TOOL_KEYS: TechKey[] = [
   'n8n',
 ];
 
-export const PORTFOLIO_I18N: Record<PortfolioLang, PortfolioContent> = {
+export const PORTFOLIO_I18N_RAW: Record<PortfolioLang, PortfolioContent> = {
   // ===========================================================================
   // 1. DEFAULT LANGUAGE: ENGLISH ('en') — 100% Polished Professional English
   // ===========================================================================
@@ -386,7 +388,7 @@ export const PORTFOLIO_I18N: Record<PortfolioLang, PortfolioContent> = {
     cover: {
       giantTitle: 'PORTFOLIO',
       fullName: 'Haidar Dzaky Musyaffa',
-      spacedName: 'H A I D A R   D Z A K Y   M U S Y A F F A',
+      spacedName: 'HAIDAR DZAKY MUSYAFFA',
       roleTagline:
         '**Junior IT Intern**  •  **Software Developer**  •  **Laravel, JavaScript, SQL**  •  **Cloud & DevOps**',
       email: 'haidardzaky333@gmail.com',
@@ -418,7 +420,7 @@ export const PORTFOLIO_I18N: Record<PortfolioLang, PortfolioContent> = {
           'Completed the **MSIB Bangkit Cloud Computing Cohort** and **IDCamp Expert-Level DevOps Scholarship** alongside undergraduate research.',
         ],
         publicationTitle: 'Semantic K-Partitioned in Rotated Isolation Forest for Anomaly Detection',
-        publicationUrl: '#publication-link',
+        publicationUrl: 'https://uns.id/publication-SemanticEnsembleK-PartitionedinRIF',
         techStack: ['python', 'laravel', 'javascript', 'sql', 'gcp', 'docker'],
         documentation: PORTFOLIO_MEDIA.educationDocs,
       },
@@ -716,7 +718,7 @@ export const PORTFOLIO_I18N: Record<PortfolioLang, PortfolioContent> = {
     cover: {
       giantTitle: 'PORTFOLIO',
       fullName: 'Haidar Dzaky Musyaffa',
-      spacedName: 'H A I D A R   D Z A K Y   M U S Y A F F A',
+      spacedName: 'HAIDAR DZAKY MUSYAFFA',
       roleTagline:
         '**Junior IT Intern**  •  **Software Developer**  •  **Laravel, JavaScript, SQL**  •  **Cloud & DevOps**',
       email: 'haidardzaky333@gmail.com',
@@ -748,7 +750,7 @@ export const PORTFOLIO_I18N: Record<PortfolioLang, PortfolioContent> = {
           'Menyelesaikan **MSIB Bangkit Cloud Computing** serta **Beasiswa IDCamp DevOps Tingkat Expert** selama masa studi.',
         ],
         publicationTitle: 'Semantic K-Partitioned in Rotated Isolation Forest for Anomaly Detection',
-        publicationUrl: '#publication-link',
+        publicationUrl: 'https://uns.id/publication-SemanticEnsembleK-PartitionedinRIF',
         techStack: ['python', 'laravel', 'javascript', 'sql', 'gcp', 'docker'],
         documentation: PORTFOLIO_MEDIA.educationDocs,
       },
@@ -1007,6 +1009,35 @@ export const PORTFOLIO_I18N: Record<PortfolioLang, PortfolioContent> = {
     },
   },
 };
+
+/**
+ * Resolves every `/portfolio/...` path to the user's real image (any name / any format, incl. .jfif)
+ * from the generated manifest, and auto-derives `aspectHint` from the real image dimensions.
+ */
+function resolveDeep<T>(node: T): T {
+  if (typeof node === 'string') {
+    return (node.startsWith('/portfolio/') ? resolveAsset(node).src : node) as T;
+  }
+  if (Array.isArray(node)) {
+    return node.map((item) => resolveDeep(item)) as unknown as T;
+  }
+  if (node && typeof node === 'object') {
+    const source = node as Record<string, unknown>;
+    const out: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(source)) {
+      out[key] = resolveDeep(value);
+    }
+    if (typeof source.src === 'string' && typeof source.aspectHint === 'string' && source.aspectHint !== 'contain') {
+      const asset = resolveAsset(source.src);
+      const hint = aspectHintFromSize(asset.w, asset.h);
+      if (hint) out.aspectHint = hint;
+    }
+    return out as T;
+  }
+  return node;
+}
+
+export const PORTFOLIO_I18N: Record<PortfolioLang, PortfolioContent> = resolveDeep(PORTFOLIO_I18N_RAW);
 
 export function getPortfolioData(lang: PortfolioLang = DEFAULT_LANG): PortfolioContent {
   return PORTFOLIO_I18N[lang] ?? PORTFOLIO_I18N.en;

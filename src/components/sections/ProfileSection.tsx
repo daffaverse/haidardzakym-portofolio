@@ -6,6 +6,7 @@ import { ExternalLink, Mail, Phone } from 'lucide-react';
 import { usePortfolioLang } from '../../context/LanguageContext';
 import { TECH_LOGOS } from '../../data/portfolioData';
 import { AdaptivePhotoFrame, RichBoldText, TechStackChip } from '../ui/PortfolioPrimitives';
+import { shouldSkipMotion, useScrollReveal } from '../../hooks/useScrollReveal';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -15,29 +16,11 @@ export default function ProfileSection() {
   const { profile, uiLabels } = data;
   const { education, skills } = profile;
 
+  useScrollReveal(containerRef, [{ container: '[data-profile-block]', items: '[data-anim]' }]);
+
   useGSAP(
     () => {
-      const skipMotion =
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        new URLSearchParams(window.location.search).get('print') === 'true';
-      if (skipMotion) return;
-
-      const blocks = gsap.utils.toArray<HTMLElement>('[data-profile-block]');
-      blocks.forEach((block) => {
-        const items = block.querySelectorAll('[data-anim]');
-        gsap.from(items, {
-          y: 34,
-          autoAlpha: 0,
-          duration: 0.68,
-          stagger: 0.07,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: block,
-            start: 'top 84%',
-            toggleActions: 'play none none reverse',
-          },
-        });
-      });
+      if (shouldSkipMotion()) return;
 
       gsap.to('[data-profile-ring]', {
         rotation: 18,
@@ -60,9 +43,9 @@ export default function ProfileSection() {
          ===================================================================== */}
       <div
         data-profile-block
-        className="mx-auto max-w-7xl border-b border-[#C5BEB0]/75 px-4 py-16 sm:px-8 lg:py-24"
+        className="mx-auto max-w-7xl border-b border-[#C5BEB0]/75 px-4 pb-16 pt-12 sm:px-8 lg:pb-24 lg:pt-14"
       >
-        <p data-anim className="font-mono text-xs font-bold tracking-widest text-[#B25624]">
+        <p data-anim data-anchor className="font-mono text-xs font-bold tracking-widest text-[#B25624]">
           {uiLabels.aboutSectionTag}
         </p>
 
@@ -149,7 +132,6 @@ export default function ProfileSection() {
             <img
               src={profile.aboutCutout.src}
               alt={profile.aboutCutout.alt}
-              loading="lazy"
               className="relative z-10 max-h-[430px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(27,67,50,0.14)]"
             />
           </div>
@@ -161,7 +143,7 @@ export default function ProfileSection() {
          ===================================================================== */}
       <div
         data-profile-block
-        className="mx-auto max-w-7xl border-b border-[#C5BEB0]/75 px-4 py-16 sm:px-8 lg:py-24"
+        className="mx-auto max-w-7xl border-b border-[#C5BEB0]/75 px-4 pb-16 pt-12 sm:px-8 lg:pb-24 lg:pt-14"
       >
         <p data-anim className="font-mono text-xs font-bold tracking-widest text-[#B25624]">
           {uiLabels.eduSectionTag}
@@ -173,7 +155,12 @@ export default function ProfileSection() {
             <div className="col-span-2">
               <AdaptivePhotoFrame media={education.documentation[0]} badge="UNS // CAMPUS" />
             </div>
-            <AdaptivePhotoFrame media={education.documentation[1]} badge="PUBLICATION" />
+            <AdaptivePhotoFrame
+              media={education.documentation[1]}
+              badge="PUBLICATION ->"
+              href={education.publicationUrl}
+              cursorLabel="READ PAPER"
+            />
             <AdaptivePhotoFrame media={education.documentation[2]} badge="INFORMATICS" />
           </div>
 
@@ -187,7 +174,6 @@ export default function ProfileSection() {
               <img
                 src={education.logo}
                 alt={education.institution}
-                loading="lazy"
                 className="h-16 w-16 shrink-0 rounded-md border border-[#C5BEB0] bg-[#FAF8F4] p-1.5 object-contain"
               />
               <div>
@@ -204,17 +190,22 @@ export default function ProfileSection() {
             </div>
 
             {/* Featured Scientific Publication Callout (Light Sage-Ivory Card + Copper Left Accent) */}
-            <div
+            <a
               data-anim
-              className="mt-6 rounded-md border border-[#2D6A4F] border-l-4 border-l-[#C86D3B] bg-[#EDF2EE]/85 p-5"
+              href={education.publicationUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor-label="READ PAPER"
+              className="group mt-6 block rounded-md border border-[#2D6A4F] border-l-4 border-l-[#C86D3B] bg-[#EDF2EE]/85 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#1B4332] hover:shadow-md"
             >
               <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#B25624]">
                 {uiLabels.eduPublicationBadge}
               </p>
-              <p className="mt-1.5 text-base font-bold text-[#1B4332] sm:text-lg">
-                {education.publicationTitle}
+              <p className="mt-1.5 flex items-start justify-between gap-3 text-base font-bold text-[#1B4332] sm:text-lg">
+                <span>{education.publicationTitle}</span>
+                <ExternalLink className="mt-1 h-4 w-4 shrink-0 text-[#C86D3B] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </p>
-            </div>
+            </a>
 
             {/* Bullet Highlights */}
             <ul className="mt-6 space-y-3">
@@ -244,7 +235,7 @@ export default function ProfileSection() {
       {/* =====================================================================
           SUB-SLIDE 2.3: PERSONAL & TECHNICAL SKILLS + 15 TECH LOGO GRID
          ===================================================================== */}
-      <div data-profile-block className="mx-auto max-w-7xl px-4 py-16 sm:px-8 lg:py-24">
+      <div data-profile-block className="mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-8 lg:pb-24 lg:pt-14">
         <div className="text-center">
           <p data-anim className="font-mono text-xs font-bold tracking-widest text-[#B25624]">
             {uiLabels.skillsSectionTag}
@@ -260,7 +251,6 @@ export default function ProfileSection() {
             <img
               src={skills.cutoutPortrait.src}
               alt={skills.cutoutPortrait.alt}
-              loading="lazy"
               className="max-h-[420px] w-auto object-contain drop-shadow-[0_14px_24px_rgba(27,67,50,0.12)]"
             />
           </div>
@@ -282,7 +272,6 @@ export default function ProfileSection() {
                     <img
                       src={tech.logo}
                       alt={tech.name}
-                      loading="lazy"
                       className="h-8 w-8 object-contain transition-transform duration-200 group-hover:scale-110"
                     />
                     <span className="mt-2 font-sans text-[11px] font-bold text-[#111513]">

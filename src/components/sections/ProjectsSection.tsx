@@ -1,62 +1,26 @@
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useGSAP } from '@gsap/react';
 import { ArrowUpRight } from 'lucide-react';
 import { usePortfolioLang } from '../../context/LanguageContext';
+import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { AdaptivePhotoFrame, RichBoldText, TechStackChip } from '../ui/PortfolioPrimitives';
-
-gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export default function ProjectsSection() {
   const { lang, data } = usePortfolioLang();
   const sectionRef = useRef<HTMLElement>(null);
   const { projectsCover, projects, uiLabels } = data;
 
-  useGSAP(
-    () => {
-      const skipMotion =
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-        new URLSearchParams(window.location.search).get('print') === 'true';
-      if (skipMotion) return;
-
-      gsap.from('[data-proj-cover]', {
-        y: 36,
-        autoAlpha: 0,
-        duration: 0.7,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: '[data-proj-cover-wrap]',
-          start: 'top 84%',
-          toggleActions: 'play none none reverse',
-        },
-      });
-
-      const slides = gsap.utils.toArray<HTMLElement>('[data-project-slide]');
-      slides.forEach((slide) => {
-        const els = slide.querySelectorAll('[data-p-anim]');
-        gsap.from(els, {
-          y: 38,
-          autoAlpha: 0,
-          duration: 0.68,
-          stagger: 0.07,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: slide,
-            start: 'top 83%',
-            toggleActions: 'play none none reverse',
-          },
-        });
-      });
-    },
-    { scope: sectionRef }
-  );
+  useScrollReveal(sectionRef, [
+    { container: '[data-proj-cover-wrap]', items: '[data-proj-cover]', stagger: 0.08, y: 36 },
+    { container: '[data-project-slide]', items: '[data-p-anim]', stagger: 0.07, y: 38 },
+  ]);
 
   const scrollToProjectCard = (slug: string) => {
     const el = document.getElementById(`project-${slug}`);
-    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el) return;
+    const header = document.querySelector('header');
+    const headerH = header ? header.getBoundingClientRect().height : 72;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - headerH + 24, behavior: 'smooth' });
   };
 
   return (
@@ -66,26 +30,23 @@ export default function ProjectsSection() {
          ===================================================================== */}
       <div
         data-proj-cover-wrap
-        className="mx-auto max-w-7xl border-b border-[#C5BEB0]/80 px-4 py-16 sm:px-8 lg:py-24"
+        className="mx-auto max-w-7xl border-b border-[#C5BEB0]/80 px-4 pb-16 pt-12 sm:px-8 lg:pb-24 lg:pt-14"
       >
-        <p data-proj-cover className="font-mono text-xs font-bold tracking-widest text-[#B25624]">
+        <p data-proj-cover data-anchor className="font-mono text-xs font-bold tracking-widest text-[#B25624]">
           {uiLabels.projectsSectionTag}
         </p>
 
         <div className="mt-4 grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
-            <h2
-              data-proj-cover
-              className="poster-giant-text text-[18vw] uppercase text-[#1B4332] sm:text-[120px] lg:text-[148px]"
-            >
-              {projectsCover.giantTitle}
+            <h2 data-proj-cover className="poster-giant-text uppercase text-[#1B4332]">
+              <span className="block text-[17vw] leading-[0.9] sm:text-[112px] lg:text-[140px]">
+                {projectsCover.giantTitle}
+              </span>
+              <span className="mt-3 block text-4xl tracking-[0.1em] text-[#111513] sm:mt-4 sm:text-5xl lg:text-6xl">
+                {projectsCover.subTitle}
+              </span>
             </h2>
-            <p
-              data-proj-cover
-              className="poster-giant-text -mt-2 text-4xl uppercase tracking-[0.08em] text-[#111513] sm:text-5xl"
-            >
-              {projectsCover.subTitle}
-            </p>
+            <div data-proj-cover className="mt-5 h-1.5 w-24 bg-[#C86D3B]" />
             <p data-proj-cover className="mt-4 max-w-2xl text-sm font-semibold text-[#4A534E] sm:text-base">
               {projectsCover.helperNote}
             </p>
@@ -96,7 +57,6 @@ export default function ProjectsSection() {
             <img
               src={projectsCover.cutoutPortrait.src}
               alt={projectsCover.cutoutPortrait.alt}
-              loading="lazy"
               className="relative z-10 max-h-[300px] w-auto object-contain"
             />
           </div>
@@ -119,7 +79,6 @@ export default function ProjectsSection() {
                 <img
                   src={p.mainThumbnail.src}
                   alt={p.mainThumbnail.alt}
-                  loading="lazy"
                   className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
               </button>
@@ -151,7 +110,7 @@ export default function ProjectsSection() {
           key={p.slug}
           id={`project-${p.slug}`}
           data-project-slide
-          className={`mx-auto max-w-7xl px-4 py-16 sm:px-8 lg:py-24 ${
+          className={`mx-auto max-w-7xl px-4 pb-16 pt-12 sm:px-8 lg:pb-24 lg:pt-14 ${
             idx < projects.length - 1 ? 'border-b border-[#C5BEB0]/80' : ''
           }`}
         >
@@ -170,7 +129,6 @@ export default function ProjectsSection() {
               <img
                 src={p.companyOrContextLogo}
                 alt="Program Partner Logo"
-                loading="lazy"
                 className="h-10 w-10 rounded border border-[#C5BEB0] bg-[#FAF8F4] p-1 object-contain"
               />
             )}
@@ -214,19 +172,18 @@ export default function ProjectsSection() {
                   <img
                     src={p.mainThumbnail.src}
                     alt={p.mainThumbnail.alt}
-                    loading="lazy"
                     className="h-full w-full rounded object-contain transition-transform duration-500 ease-out group-hover:scale-[1.025]"
                   />
                 </div>
               </Link>
 
               {/* 2 Variable-Aspect Supporting Documentation Photos */}
-              <div data-p-anim className="grid grid-cols-12 gap-3.5">
+              <div data-p-anim className="grid h-40 grid-cols-12 gap-3.5 sm:h-52 lg:h-56">
                 <div className="col-span-7">
-                  <AdaptivePhotoFrame media={p.documentation[0]} className="h-full" />
+                  <AdaptivePhotoFrame media={p.documentation[0]} fill />
                 </div>
                 <div className="col-span-5">
-                  <AdaptivePhotoFrame media={p.documentation[1]} className="h-full" />
+                  <AdaptivePhotoFrame media={p.documentation[1]} fill />
                 </div>
               </div>
             </div>

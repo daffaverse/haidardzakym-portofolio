@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { LanguageProvider } from './context/LanguageContext';
 import CustomCursor from './components/CustomCursor';
+import ScrollToTopButton from './components/ScrollToTopButton';
 import PortfolioHomePage from './pages/PortfolioHomePage';
 import ProjectDetailPage from './pages/ProjectDetailPage';
 
@@ -9,6 +10,7 @@ function App() {
     <LanguageProvider>
       <BrowserRouter>
         <CustomCursor />
+        <ScrollToTopButton />
         <Routes>
           <Route path="/" element={<PortfolioHomePage />} />
           <Route path="/profile" element={<PortfolioHomePage />} />
