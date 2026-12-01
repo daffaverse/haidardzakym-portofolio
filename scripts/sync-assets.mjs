@@ -23,7 +23,7 @@ const CONVERTED_DIR = path.join(PORTFOLIO_DIR, '_converted');
 const OUT_FILE = path.join(ROOT, 'src', 'data', 'assetManifest.generated.ts');
 
 const WEB_SAFE = new Set(['.png', '.jpg', '.jpeg', '.webp', '.avif', '.gif', '.svg']);
-const NEEDS_CONVERT = new Set(['.jfif', '.jpe', '.pjpeg', '.pjp', '.bmp', '.tif', '.tiff', '.heic', '.heif', '.jp2']);
+const NEEDS_CONVERT = new Set(['.jfif', '.jpe', '.kpeg', '.pjpeg', '.pjp', '.bmp', '.tif', '.tiff', '.heic', '.heif', '.jp2']);
 const TRIM_TOP_DIRS = new Set(['portraits']);
 
 function toPosix(p) {

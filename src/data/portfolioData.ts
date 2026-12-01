@@ -12,6 +12,7 @@
  */
 
 import { aspectHintFromSize, resolveAsset } from './assetResolver.ts';
+import { PROJECT_PREVIEWS } from './projectPreviews.generated.ts';
 
 export type PortfolioLang = 'en' | 'id';
 
@@ -513,7 +514,7 @@ export const PORTFOLIO_I18N_RAW: Record<PortfolioLang, PortfolioContent> = {
         period: 'Aug 2026 – Oct 2026',
         internalRoute: '/projects/market-dashboard',
         ctaLabel: 'OPEN LIVE / ROUTE ->',
-        liveUrl: '',
+        liveUrl: 'https://hackathon.sectors.app/',
         repoUrl: 'https://github.com/daffaverse',
         techStack: ['react', 'fastapi', 'prisma', 'python', 'postgresql', 'docker'],
         mainThumbnail: PORTFOLIO_MEDIA.projectMedia.marketDashboard.main,
@@ -535,7 +536,7 @@ export const PORTFOLIO_I18N_RAW: Record<PortfolioLang, PortfolioContent> = {
         period: 'Feb 2025 – Apr 2026',
         internalRoute: '/projects/dollar-katalog',
         ctaLabel: 'OPEN LIVE / ROUTE ->',
-        liveUrl: '',
+        liveUrl: 'https://dollar-furniture.com/',
         repoUrl: 'https://github.com/daffaverse',
         techStack: ['laravel', 'php', 'javascript', 'mysql', 'tailwindcss'],
         mainThumbnail: PORTFOLIO_MEDIA.projectMedia.dollarKatalog.main,
@@ -557,7 +558,7 @@ export const PORTFOLIO_I18N_RAW: Record<PortfolioLang, PortfolioContent> = {
         period: 'Jan 2025 – Aug 2025',
         internalRoute: '/projects/klinik',
         ctaLabel: 'OPEN LIVE / ROUTE ->',
-        liveUrl: '',
+        liveUrl: 'https://www.halodoc.com/',
         repoUrl: 'https://github.com/daffaverse',
         techStack: ['laravel', 'php', 'midtrans', 'mysql', 'javascript', 'rest-api'],
         mainThumbnail: PORTFOLIO_MEDIA.projectMedia.klinik.main,
@@ -843,7 +844,7 @@ export const PORTFOLIO_I18N_RAW: Record<PortfolioLang, PortfolioContent> = {
         period: 'Agu 2026 – Okt 2026',
         internalRoute: '/projects/market-dashboard',
         ctaLabel: 'BUKA WEB / DETAIL ->',
-        liveUrl: '',
+        liveUrl: 'https://hackathon.sectors.app/',
         repoUrl: 'https://github.com/daffaverse',
         techStack: ['react', 'fastapi', 'prisma', 'python', 'postgresql', 'docker'],
         mainThumbnail: PORTFOLIO_MEDIA.projectMedia.marketDashboard.main,
@@ -865,7 +866,7 @@ export const PORTFOLIO_I18N_RAW: Record<PortfolioLang, PortfolioContent> = {
         period: 'Feb 2025 – Apr 2026',
         internalRoute: '/projects/dollar-katalog',
         ctaLabel: 'BUKA WEB / DETAIL ->',
-        liveUrl: '',
+        liveUrl: 'https://dollar-furniture.com/',
         repoUrl: 'https://github.com/daffaverse',
         techStack: ['laravel', 'php', 'javascript', 'mysql', 'tailwindcss'],
         mainThumbnail: PORTFOLIO_MEDIA.projectMedia.dollarKatalog.main,
@@ -887,7 +888,7 @@ export const PORTFOLIO_I18N_RAW: Record<PortfolioLang, PortfolioContent> = {
         period: 'Jan 2025 – Agu 2025',
         internalRoute: '/projects/klinik',
         ctaLabel: 'BUKA WEB / DETAIL ->',
-        liveUrl: '',
+        liveUrl: 'https://www.halodoc.com/',
         repoUrl: 'https://github.com/daffaverse',
         techStack: ['laravel', 'php', 'midtrans', 'mysql', 'javascript', 'rest-api'],
         mainThumbnail: PORTFOLIO_MEDIA.projectMedia.klinik.main,
@@ -1031,6 +1032,17 @@ function resolveDeep<T>(node: T): T {
       const asset = resolveAsset(source.src);
       const hint = aspectHintFromSize(asset.w, asset.h);
       if (hint) out.aspectHint = hint;
+    }
+    if (
+      typeof source.slug === 'string' &&
+      out.mainThumbnail &&
+      typeof source.liveUrl === 'string' &&
+      source.liveUrl.startsWith('http')
+    ) {
+      const preview = PROJECT_PREVIEWS[source.slug];
+      if (preview && preview.url === source.liveUrl) {
+        (out.mainThumbnail as Record<string, unknown>).src = preview.src;
+      }
     }
     return out as T;
   }

@@ -43,49 +43,49 @@ export const ASSET_MANIFEST: Record<string, { src: string; file: string; w?: num
     "h": 720
   },
   "/portfolio/education/unscampuslandscape": {
-    "src": "/portfolio/education/uns-campus-landscape.svg?v=1796133769977",
-    "file": "portfolio/education/uns-campus-landscape.svg",
-    "w": 960,
-    "h": 600
+    "src": "/portfolio/education/uns-campus-landscape.jpeg?v=1796167234034",
+    "file": "portfolio/education/uns-campus-landscape.jpeg",
+    "w": 4160,
+    "h": 2340
   },
   "/portfolio/education/unslabsquare": {
-    "src": "/portfolio/education/uns-lab-square.svg?v=1796133769978",
-    "file": "portfolio/education/uns-lab-square.svg",
-    "w": 700,
-    "h": 700
+    "src": "/portfolio/_converted/education__uns-lab-square.webp?v=1792145763093",
+    "file": "portfolio/_converted/education__uns-lab-square.webp",
+    "w": 1600,
+    "h": 1200
   },
   "/portfolio/education/unspublicationportrait": {
-    "src": "/portfolio/education/uns-publication-portrait.png?v=1796140822915",
+    "src": "/portfolio/education/uns-publication-portrait.png?v=1796165604816",
     "file": "portfolio/education/uns-publication-portrait.png",
     "w": 1024,
     "h": 1325
   },
   "/portfolio/experience/dexzateamportrait": {
-    "src": "/portfolio/_converted/experience__dexza-team-portrait.webp?v=1796139255822",
+    "src": "/portfolio/_converted/experience__dexza-team-portrait.webp?v=1796165604819",
     "file": "portfolio/_converted/experience__dexza-team-portrait.webp",
     "w": 800,
     "h": 1066
   },
   "/portfolio/experience/dexzaworklandscape": {
-    "src": "/portfolio/_converted/experience__dexza-work-landscape.webp?v=1796139266003",
+    "src": "/portfolio/_converted/experience__dexza-work-landscape.webp?v=1796165604824",
     "file": "portfolio/_converted/experience__dexza-work-landscape.webp",
     "w": 1280,
     "h": 960
   },
   "/portfolio/experience/kamarpelajarcrmlandscape": {
-    "src": "/portfolio/experience/kamarpelajar-crm-landscape.png?v=1771250655436",
+    "src": "/portfolio/experience/kamarpelajar-crm-landscape.png?v=1796165604832",
     "file": "portfolio/experience/kamarpelajar-crm-landscape.png",
     "w": 1906,
     "h": 1075
   },
   "/portfolio/experience/kamarpelajarremotesquare": {
-    "src": "/portfolio/experience/kamarpelajar-remote-square.png?v=1769527727780",
+    "src": "/portfolio/experience/kamarpelajar-remote-square.png?v=1796165604836",
     "file": "portfolio/experience/kamarpelajar-remote-square.png",
     "w": 841,
     "h": 972
   },
   "/portfolio/logos/companies/bangkit": {
-    "src": "/portfolio/logos/companies/bangkit%20logo.jpg?v=1796138312990",
+    "src": "/portfolio/logos/companies/bangkit%20logo.jpg?v=1796165604836",
     "file": "portfolio/logos/companies/bangkit logo.jpg",
     "w": 900,
     "h": 900
@@ -97,40 +97,46 @@ export const ASSET_MANIFEST: Record<string, { src: string; file: string; w?: num
     "h": 160
   },
   "/portfolio/logos/companies/dicoding": {
-    "src": "/portfolio/logos/companies/dicoding%20logo.png?v=1796138659547",
+    "src": "/portfolio/logos/companies/dicoding%20logo.png?v=1796165604836",
     "file": "portfolio/logos/companies/dicoding logo.png",
     "w": 200,
     "h": 148
   },
   "/portfolio/logos/companies/idcamp": {
-    "src": "/portfolio/logos/companies/idcamp.png?v=1796138257871",
+    "src": "/portfolio/logos/companies/idcamp.png?v=1796165604840",
     "file": "portfolio/logos/companies/idcamp.png",
     "w": 225,
     "h": 139
   },
   "/portfolio/logos/companies/kamarpelajar": {
-    "src": "/portfolio/logos/companies/kamar%20pelajar.png?v=1796138063746",
+    "src": "/portfolio/logos/companies/kamar%20pelajar.png?v=1796165604842",
     "file": "portfolio/logos/companies/kamar pelajar.png",
     "w": 500,
     "h": 500
   },
   "/portfolio/logos/companies/uns": {
-    "src": "/portfolio/logos/companies/uns.png?v=1659685735000",
+    "src": "/portfolio/logos/companies/uns.png?v=1796165604842",
     "file": "portfolio/logos/companies/uns.png",
     "w": 528,
     "h": 526
   },
   "/portfolio/portraits/aboutcutout": {
-    "src": "/portfolio/portraits/about-cutout.svg?v=1796133770019",
-    "file": "portfolio/portraits/about-cutout.svg",
+    "src": "/portfolio/portraits/-about-cutout.svg?v=1796133770019",
+    "file": "portfolio/portraits/-about-cutout.svg",
     "w": 700,
     "h": 880
   },
-  "/portfolio/portraits/closingcutout": {
-    "src": "/portfolio/portraits/closing-cutout.svg?v=1796133770021",
-    "file": "portfolio/portraits/closing-cutout.svg",
+  "/portfolio/portraits/aboutcutoutfotoskom": {
+    "src": "/portfolio/_converted/portraits__about-cutout%20foto%20s.kom.webp?v=1796167224117",
+    "file": "portfolio/_converted/portraits__about-cutout foto s.kom.webp",
     "w": 720,
-    "h": 920
+    "h": 1280
+  },
+  "/portfolio/portraits/closingcutout": {
+    "src": "/portfolio/_converted/portraits__closing-cutout.webp?v=1796168335054",
+    "file": "portfolio/_converted/portraits__closing-cutout.webp",
+    "w": 844,
+    "h": 1500
   },
   "/portfolio/portraits/herocutout": {
     "src": "/portfolio/_converted/portraits__hero-cutout.webp?v=1796133770028",
@@ -139,16 +145,28 @@ export const ASSET_MANIFEST: Record<string, { src: string; file: string; w?: num
     "h": 1075
   },
   "/portfolio/portraits/projectscutout": {
-    "src": "/portfolio/portraits/projects-cutout.svg?v=1796133770031",
-    "file": "portfolio/portraits/projects-cutout.svg",
+    "src": "/portfolio/portraits/-projects-cutout.svg?v=1796133770031",
+    "file": "portfolio/portraits/-projects-cutout.svg",
     "w": 640,
     "h": 800
   },
+  "/portfolio/portraits/projectscutoutblogautomation8": {
+    "src": "/portfolio/_converted/portraits__projects-cutout%20blog-automation-8.webp?v=1796168147596",
+    "file": "portfolio/_converted/portraits__projects-cutout blog-automation-8.webp",
+    "w": 883,
+    "h": 580
+  },
   "/portfolio/portraits/skillscutout": {
-    "src": "/portfolio/portraits/skills-cutout.svg?v=1796133770031",
-    "file": "portfolio/portraits/skills-cutout.svg",
+    "src": "/portfolio/portraits/-skills-cutout.svg?v=1796133770031",
+    "file": "portfolio/portraits/-skills-cutout.svg",
     "w": 680,
     "h": 880
+  },
+  "/portfolio/portraits/skillscutoutfotoduduk": {
+    "src": "/portfolio/_converted/portraits__skills-cutout%20foto%20duduk.webp?v=1796167214908",
+    "file": "portfolio/_converted/portraits__skills-cutout foto duduk.webp",
+    "w": 844,
+    "h": 1500
   },
   "/portfolio/projects/dollar-katalog/docdetail1": {
     "src": "/portfolio/projects/dollar-katalog/doc-detail-1.svg?v=1796133770033",

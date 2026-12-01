@@ -147,35 +147,59 @@ export default function ProjectsSection() {
           <div className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Column: Clickable Routable Box Thumbnail + 2 Variable Supporting Docs */}
             <div className="space-y-4 lg:col-span-7">
-              <Link
-                to={p.internalRoute}
+              <div
                 data-p-anim
-                data-cursor-label={lang === 'en' ? 'OPEN ->' : 'BUKA ->'}
-                className="group block overflow-hidden rounded-md border-[1.5px] border-[#1B4332] bg-[#FAF8F4] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C86D3B] hover:shadow-lg"
+                className="group overflow-hidden rounded-md border-[1.5px] border-[#1B4332] bg-[#FAF8F4] shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C86D3B] hover:shadow-lg"
               >
                 {/* Browser Frame Header */}
                 <div className="flex items-center justify-between gap-2 border-b border-[#C5BEB0] bg-[#EDF2EE] px-3.5 py-2.5">
-                  <div className="flex items-center gap-2">
+                  <Link
+                    to={p.internalRoute}
+                    className="flex items-center gap-2 hover:opacity-80"
+                  >
                     <span className="h-2.5 w-2.5 rounded-full bg-[#C86D3B]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#1B4332]" />
                     <span className="ml-1 font-mono text-[11px] font-bold text-[#1B4332]">
                       ROUTE: {p.internalRoute}
                     </span>
-                  </div>
-                  <span className="inline-flex items-center gap-1 rounded bg-[#C86D3B] px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-white transition-transform group-hover:translate-x-0.5">
+                  </Link>
+                  <Link
+                    to={p.internalRoute}
+                    className="inline-flex items-center gap-1 rounded bg-[#C86D3B] px-2.5 py-1 font-mono text-[10px] font-bold tracking-wider text-white transition-transform hover:translate-x-0.5"
+                  >
                     {p.ctaLabel}
-                  </span>
+                  </Link>
                 </div>
 
-                {/* Main Project Box Thumbnail */}
-                <div className="aspect-[16/9] w-full overflow-hidden bg-[#FAF8F4] p-2 sm:p-3">
-                  <img
-                    src={p.mainThumbnail.src}
-                    alt={p.mainThumbnail.alt}
-                    className="h-full w-full rounded object-contain transition-transform duration-500 ease-out group-hover:scale-[1.025]"
-                  />
-                </div>
-              </Link>
+                {/* Main Project Box Thumbnail — routes to live website if available, else /projects/:slug */}
+                {p.liveUrl ? (
+                  <a
+                    href={p.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor-label={lang === 'en' ? 'VISIT LIVE' : 'BUKA WEB'}
+                    className="block aspect-[16/9] w-full overflow-hidden bg-[#FAF8F4] p-2 sm:p-3"
+                  >
+                    <img
+                      src={p.mainThumbnail.src}
+                      alt={p.mainThumbnail.alt}
+                      className="h-full w-full rounded object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                    />
+                  </a>
+                ) : (
+                  <Link
+                    to={p.internalRoute}
+                    data-cursor-label={lang === 'en' ? 'OPEN ->' : 'BUKA ->'}
+                    className="block aspect-[16/9] w-full overflow-hidden bg-[#FAF8F4] p-2 sm:p-3"
+                  >
+                    <img
+                      src={p.mainThumbnail.src}
+                      alt={p.mainThumbnail.alt}
+                      className="h-full w-full rounded object-contain transition-transform duration-500 ease-out group-hover:scale-[1.025]"
+                    />
+                  </Link>
+                )}
+              </div>
 
               {/* 2 Variable-Aspect Supporting Documentation Photos */}
               <div data-p-anim className="grid h-40 grid-cols-12 gap-3.5 sm:h-52 lg:h-56">
