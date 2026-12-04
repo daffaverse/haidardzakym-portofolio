@@ -49,7 +49,7 @@ export default function ProfileSection() {
           {uiLabels.aboutSectionTag}
         </p>
 
-        <div className="mt-4 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="mt-4 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:items-stretch lg:gap-12">
           {/* Left Bio Copy */}
           <div className="lg:col-span-7">
             <h2
@@ -122,17 +122,12 @@ export default function ProfileSection() {
             </div>
           </div>
 
-          {/* Right Cutout Portrait with Light Architectural Rings */}
-          <div data-anim className="relative mx-auto flex max-w-sm items-center justify-center lg:col-span-5">
-            <div
-              data-profile-ring
-              className="pointer-events-none absolute h-72 w-72 rounded-full border-2 border-dashed border-[#1B4332]/45 bg-[#EDF2EE]/80 sm:h-80 sm:w-80"
-            />
-            <div className="pointer-events-none absolute h-60 w-60 rounded-full border border-[#C86D3B] bg-[#FAF8F4]/60 sm:h-64 sm:w-64" />
+          {/* Right Portrait — Aligned from top of HELLO, I'M HAIDAR! down to contact pills */}
+          <div data-anim className="mx-auto flex w-full max-w-sm justify-center lg:col-span-5 lg:h-full lg:max-w-none">
             <img
               src={profile.aboutCutout.src}
               alt={profile.aboutCutout.alt}
-              className="relative z-10 max-h-[430px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(27,67,50,0.14)]"
+              className="max-h-[460px] w-auto rounded-md border border-[#C5BEB0] object-cover shadow-sm lg:h-full lg:max-h-none lg:w-full"
             />
           </div>
         </div>

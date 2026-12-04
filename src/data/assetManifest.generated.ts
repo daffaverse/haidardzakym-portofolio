@@ -19,28 +19,28 @@ export const ASSET_MANIFEST: Record<string, { src: string; file: string; w?: num
     "h": 600
   },
   "/portfolio/certifications/bangkitcloudcert": {
-    "src": "/portfolio/certifications/bangkit-cloud-cert.svg?v=1796133769972",
-    "file": "portfolio/certifications/bangkit-cloud-cert.svg",
-    "w": 1000,
-    "h": 720
+    "src": "/portfolio/certifications/bangkit-cloud-cert.jpg?v=1796359268204",
+    "file": "portfolio/certifications/bangkit-cloud-cert.jpg",
+    "w": 1754,
+    "h": 1241
   },
   "/portfolio/certifications/courses25pluscollage": {
-    "src": "/portfolio/certifications/courses-25plus-collage.svg?v=1796133769973",
-    "file": "portfolio/certifications/courses-25plus-collage.svg",
-    "w": 1000,
-    "h": 720
+    "src": "/portfolio/certifications/courses-25plus-collage.png?v=1796359462452",
+    "file": "portfolio/certifications/courses-25plus-collage.png",
+    "w": 581,
+    "h": 418
   },
   "/portfolio/certifications/gcpacecert": {
-    "src": "/portfolio/certifications/gcp-ace-cert.svg?v=1796133769974",
-    "file": "portfolio/certifications/gcp-ace-cert.svg",
-    "w": 1000,
-    "h": 720
+    "src": "/portfolio/certifications/gcp-ace-cert.png?v=1796358862151",
+    "file": "portfolio/certifications/gcp-ace-cert.png",
+    "w": 395,
+    "h": 362
   },
   "/portfolio/certifications/idcampdevopscert": {
-    "src": "/portfolio/certifications/idcamp-devops-cert.svg?v=1796133769975",
-    "file": "portfolio/certifications/idcamp-devops-cert.svg",
-    "w": 1000,
-    "h": 720
+    "src": "/portfolio/certifications/idcamp-devops-cert.jpg?v=1796359383924",
+    "file": "portfolio/certifications/idcamp-devops-cert.jpg",
+    "w": 1755,
+    "h": 1241
   },
   "/portfolio/education/unscampuslandscape": {
     "src": "/portfolio/education/uns-campus-landscape.jpeg?v=1796167234034",
@@ -61,10 +61,10 @@ export const ASSET_MANIFEST: Record<string, { src: string; file: string; w?: num
     "h": 1325
   },
   "/portfolio/education/unsthesissquare": {
-    "src": "/portfolio/education/uns-thesis-square.svg?v=1796169189158",
-    "file": "portfolio/education/uns-thesis-square.svg",
-    "w": 700,
-    "h": 700
+    "src": "/portfolio/education/uns-thesis-square.jpeg?v=1796352752666",
+    "file": "portfolio/education/uns-thesis-square.jpeg",
+    "w": 1280,
+    "h": 720
   },
   "/portfolio/experience/dexzateamportrait": {
     "src": "/portfolio/_converted/experience__dexza-team-portrait.webp?v=1796165604819",
@@ -135,14 +135,14 @@ export const ASSET_MANIFEST: Record<string, { src: string; file: string; w?: num
   "/portfolio/portraits/aboutcutoutfotoskom": {
     "src": "/portfolio/_converted/portraits__about-cutout%20foto%20s.kom.webp?v=1796167224117",
     "file": "portfolio/_converted/portraits__about-cutout foto s.kom.webp",
-    "w": 720,
-    "h": 1280
+    "w": 283,
+    "h": 731
   },
   "/portfolio/portraits/closingcutout": {
-    "src": "/portfolio/_converted/portraits__closing-cutout.webp?v=1796168335054",
-    "file": "portfolio/_converted/portraits__closing-cutout.webp",
-    "w": 844,
-    "h": 1500
+    "src": "/portfolio/portraits/closing-cutout.svg?v=1796133770021",
+    "file": "portfolio/portraits/closing-cutout.svg",
+    "w": 720,
+    "h": 920
   },
   "/portfolio/portraits/herocutout": {
     "src": "/portfolio/_converted/portraits__hero-cutout.webp?v=1796133770028",
@@ -193,16 +193,16 @@ export const ASSET_MANIFEST: Record<string, { src: string; file: string; w?: num
     "h": 760
   },
   "/portfolio/projects/klinik/docdetail1": {
-    "src": "/portfolio/projects/klinik/doc-detail-1.svg?v=1796133770037",
-    "file": "portfolio/projects/klinik/doc-detail-1.svg",
-    "w": 900,
-    "h": 600
+    "src": "/portfolio/projects/klinik/doc-detail-1.png?v=1796358689477",
+    "file": "portfolio/projects/klinik/doc-detail-1.png",
+    "w": 2576,
+    "h": 1880
   },
   "/portfolio/projects/klinik/docdetail2": {
-    "src": "/portfolio/projects/klinik/doc-detail-2.svg?v=1796133770037",
-    "file": "portfolio/projects/klinik/doc-detail-2.svg",
-    "w": 640,
-    "h": 820
+    "src": "/portfolio/projects/klinik/doc-detail-2.png?v=1796358639170",
+    "file": "portfolio/projects/klinik/doc-detail-2.png",
+    "w": 2880,
+    "h": 3461
   },
   "/portfolio/projects/klinik/thumbnailmain": {
     "src": "/portfolio/projects/klinik/thumbnail-main.svg?v=1796133770040",
@@ -211,39 +211,45 @@ export const ASSET_MANIFEST: Record<string, { src: string; file: string; w?: num
     "h": 760
   },
   "/portfolio/projects/market-dashboard/docdetail1": {
-    "src": "/portfolio/projects/market-dashboard/doc-detail-1.svg?v=1796133770043",
-    "file": "portfolio/projects/market-dashboard/doc-detail-1.svg",
-    "w": 900,
-    "h": 600
+    "src": "/portfolio/projects/market-dashboard/doc-detail-1.png?v=1796363330225",
+    "file": "portfolio/projects/market-dashboard/doc-detail-1.png",
+    "w": 1872,
+    "h": 912
   },
   "/portfolio/projects/market-dashboard/docdetail2": {
-    "src": "/portfolio/projects/market-dashboard/doc-detail-2.svg?v=1796133770043",
-    "file": "portfolio/projects/market-dashboard/doc-detail-2.svg",
-    "w": 640,
-    "h": 820
+    "src": "/portfolio/projects/market-dashboard/doc-detail-2.png?v=1789901201589",
+    "file": "portfolio/projects/market-dashboard/doc-detail-2.png",
+    "w": 936,
+    "h": 463
+  },
+  "/portfolio/projects/market-dashboard/screenshot20261204124859": {
+    "src": "/portfolio/projects/market-dashboard/Screenshot%202026-12-04%20124859.png?v=1796363339725",
+    "file": "portfolio/projects/market-dashboard/Screenshot 2026-12-04 124859.png",
+    "w": 1881,
+    "h": 901
   },
   "/portfolio/projects/market-dashboard/thumbnailmain": {
-    "src": "/portfolio/projects/market-dashboard/thumbnail-main.svg?v=1796133770044",
-    "file": "portfolio/projects/market-dashboard/thumbnail-main.svg",
-    "w": 1280,
-    "h": 760
+    "src": "/portfolio/projects/market-dashboard/thumbnail-main.png?v=1796363318181",
+    "file": "portfolio/projects/market-dashboard/thumbnail-main.png",
+    "w": 1886,
+    "h": 968
   },
   "/portfolio/projects/skinpal/docdetail1": {
-    "src": "/portfolio/projects/skinpal/doc-detail-1.svg?v=1796133770047",
-    "file": "portfolio/projects/skinpal/doc-detail-1.svg",
-    "w": 900,
-    "h": 600
+    "src": "/portfolio/projects/skinpal/-doc-detail-1.jpg?v=1796357805939",
+    "file": "portfolio/projects/skinpal/-doc-detail-1.jpg",
+    "w": 1920,
+    "h": 1080
   },
   "/portfolio/projects/skinpal/docdetail2": {
-    "src": "/portfolio/projects/skinpal/doc-detail-2.svg?v=1796133770048",
-    "file": "portfolio/projects/skinpal/doc-detail-2.svg",
-    "w": 640,
-    "h": 820
+    "src": "/portfolio/projects/skinpal/doc-detail-2.png?v=1796357013453",
+    "file": "portfolio/projects/skinpal/doc-detail-2.png",
+    "w": 811,
+    "h": 893
   },
   "/portfolio/projects/skinpal/thumbnailmain": {
-    "src": "/portfolio/projects/skinpal/thumbnail-main.svg?v=1796133770048",
-    "file": "portfolio/projects/skinpal/thumbnail-main.svg",
-    "w": 1280,
-    "h": 760
+    "src": "/portfolio/projects/skinpal/thumbnail-main.jpg?v=1796356960882",
+    "file": "portfolio/projects/skinpal/thumbnail-main.jpg",
+    "w": 1291,
+    "h": 670
   }
 };

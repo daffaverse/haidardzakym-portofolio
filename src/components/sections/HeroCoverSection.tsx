@@ -50,9 +50,9 @@ export default function HeroCoverSection() {
           {data.uiLabels.coverKicker}
         </p>
 
-        {/* 16:9 Poster Stage — scales with width, never taller than the viewport */}
+        {/* 16:9 Poster Stage — always aligned with navbar width */}
         <div
-          className="relative mt-3 min-h-[540px] overflow-hidden rounded-md border border-[#C5BEB0]/80 bg-gradient-to-b from-[#ECE7DA]/65 via-[#F4F1EA] to-[#FAF8F4]/90 [container-type:inline-size] lg:aspect-[16/9] lg:min-h-[420px] lg:max-h-[calc(100svh-150px)]"
+          className="relative mt-3 min-h-[520px] w-full overflow-hidden rounded-md border border-[#C5BEB0]/80 bg-gradient-to-b from-[#ECE7DA]/65 via-[#F4F1EA] to-[#FAF8F4]/90 [container-type:inline-size] lg:aspect-[16/9] lg:min-h-0"
         >
           {/* Architectural bands */}
           <div className="pointer-events-none absolute inset-x-0 top-[12%] h-[40%] border-y border-[#C5BEB0]/70 bg-[#EAE5D9]/55" />
