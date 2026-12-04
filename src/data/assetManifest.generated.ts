@@ -175,16 +175,16 @@ export const ASSET_MANIFEST: Record<string, { src: string; file: string; w?: num
     "h": 1500
   },
   "/portfolio/projects/dollar-katalog/docdetail1": {
-    "src": "/portfolio/projects/dollar-katalog/doc-detail-1.svg?v=1796133770033",
-    "file": "portfolio/projects/dollar-katalog/doc-detail-1.svg",
-    "w": 900,
-    "h": 600
+    "src": "/portfolio/projects/dollar-katalog/doc-detail-1.png?v=1796365737694",
+    "file": "portfolio/projects/dollar-katalog/doc-detail-1.png",
+    "w": 982,
+    "h": 657
   },
   "/portfolio/projects/dollar-katalog/docdetail2": {
-    "src": "/portfolio/projects/dollar-katalog/doc-detail-2.svg?v=1796133770033",
-    "file": "portfolio/projects/dollar-katalog/doc-detail-2.svg",
-    "w": 640,
-    "h": 820
+    "src": "/portfolio/projects/dollar-katalog/doc-detail-2.png?v=1796365698529",
+    "file": "portfolio/projects/dollar-katalog/doc-detail-2.png",
+    "w": 1232,
+    "h": 907
   },
   "/portfolio/projects/dollar-katalog/thumbnailmain": {
     "src": "/portfolio/projects/dollar-katalog/thumbnail-main.svg?v=1796133770035",
@@ -205,10 +205,10 @@ export const ASSET_MANIFEST: Record<string, { src: string; file: string; w?: num
     "h": 3461
   },
   "/portfolio/projects/klinik/thumbnailmain": {
-    "src": "/portfolio/projects/klinik/thumbnail-main.svg?v=1796133770040",
-    "file": "portfolio/projects/klinik/thumbnail-main.svg",
-    "w": 1280,
-    "h": 760
+    "src": "/portfolio/projects/klinik/thumbnail-main.png?v=1796356925795",
+    "file": "portfolio/projects/klinik/thumbnail-main.png",
+    "w": 2880,
+    "h": 2992
   },
   "/portfolio/projects/market-dashboard/docdetail1": {
     "src": "/portfolio/projects/market-dashboard/doc-detail-1.png?v=1796363330225",
